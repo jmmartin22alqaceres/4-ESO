@@ -1,0 +1,2472 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Expediente 1919–1939: Regímenes Totalitarios — IES Alqáceres (Cáceres)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper (Briefing) */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --border-soft: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --on-secondary: #ffffff;
+      --secondary-soft: #e6eff2;
+      --tertiary: #785008;
+      --tertiary-container: #f5e6c4;
+      --error: #b42318;
+      --error-soft: #fdecea;
+      --on-error: #ffffff;
+
+      /* Semantic tokens */
+      --positive: #2b6e52;
+      --positive-soft: #e6f2ec;
+      --warning: #785008;
+      --focus: #1f4e5f;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Type scale: Narrative */
+      --display-size: clamp(2.25rem, 1.4rem + 3.2vw, 3.75rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.35rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+      --body-size: clamp(1.02rem, 0.98rem + 0.22vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography helpers */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .title {
+      font-size: var(--display-size);
+      line-height: 1.08;
+      margin-top: var(--space-sm);
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin-top: var(--space-md);
+      max-width: 68ch;
+    }
+    .section-title {
+      font-size: var(--headline-size);
+      line-height: 1.14;
+      margin-bottom: var(--space-sm);
+    }
+    .subhead {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.3;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .prose {
+      max-width: 65ch;
+      margin: 0 0 var(--space-md) 0;
+    }
+    .muted-note {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Briefing Dossier Treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.25rem 0.625rem;
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+      font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+      line-height: 1.1;
+      color: var(--on-surface);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 0.1875rem 0.5rem;
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .tag-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tertiary-container);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.25rem 0.55rem;
+      border-radius: var(--rounded);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .tag-chip.is-positive {
+      background: var(--positive-soft);
+      color: var(--positive);
+    }
+    .tag-chip.is-secondary {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+    .tag-chip.is-error {
+      background: var(--error-soft);
+      color: var(--error);
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: var(--on-primary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn:active:not(:disabled) { transform: translateY(1px); }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--border-soft);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn-secondary[aria-pressed="true"],
+    .btn-secondary.is-active {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
+    }
+    .btn-gold {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--outline);
+    }
+    .btn-gold:hover:not(:disabled) {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Form Controls */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+    .field-input, .field-select, .field-textarea {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--rounded);
+      min-height: 44px;
+      padding: 0.5rem 0.75rem;
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .field-select {
+      padding-right: 2.25rem;
+    }
+    .field-textarea {
+      min-height: 110px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+    .field-input:focus, .field-select:focus, .field-textarea:focus {
+      border-color: var(--secondary);
+    }
+
+    /* Navigation Index & Mission HUD */
+    .mission-hud {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0.4rem 0.85rem;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-pill:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .nav-pill.is-done {
+      border-color: var(--positive);
+      background: var(--positive-soft);
+      color: var(--positive);
+    }
+
+    .xp-meter-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      margin: var(--space-sm) 0;
+    }
+    .xp-meter-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--secondary);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+    .mission-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.3rem 0.6rem;
+      border-radius: var(--rounded);
+      border: 1px dashed var(--border-soft);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+    .mission-badge.is-unlocked {
+      border-style: solid;
+      border-color: var(--outline);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 600;
+    }
+
+    /* DUA Controls Bar */
+    .dua-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .dua-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    body.dua-easy-read .prose,
+    body.dua-easy-read .detail-copy {
+      line-height: 1.82;
+      letter-spacing: 0.012em;
+    }
+    body.dua-summary-mode .extended-detail {
+      display: none;
+    }
+    body.dua-summary-mode .summary-callout {
+      border-left: 4px solid var(--secondary);
+      background: var(--secondary-soft);
+    }
+
+    /* Grids */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .two-col-split {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .three-col-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Chart Container */
+    .chart-shell {
+      position: relative;
+      min-height: 300px;
+      height: 310px;
+      width: 100%;
+      margin-top: var(--space-md);
+    }
+
+    /* Step-through Crash Sequence */
+    .crash-steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .crash-step-btn {
+      text-align: left;
+      min-height: 54px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .crash-step-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .crash-step-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .crash-step-btn.is-active .step-date {
+      color: var(--primary-container);
+    }
+    .step-date {
+      display: block;
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+    .step-title {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-top: 2px;
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table.dossier-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+    table.dossier-table thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      padding: var(--space-md);
+    }
+    table.dossier-table tbody td,
+    table.dossier-table tbody th {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    table.dossier-table tbody tr:last-child td,
+    table.dossier-table tbody tr:last-child th {
+      border-bottom: none;
+    }
+    table.dossier-table tbody tr.is-highlighted {
+      background: var(--tertiary-container);
+    }
+    table.dossier-table tbody th {
+      font-family: var(--font-body);
+      font-weight: 700;
+      color: var(--secondary);
+      width: 18%;
+    }
+
+    /* Interactive Timeline */
+    .timeline-rail {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .timeline-node {
+      min-height: 44px;
+      padding: 0.45rem 0.75rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--border-soft);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .timeline-node:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .timeline-node.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--outline);
+    }
+
+    /* Glossary */
+    .glossary-toolbar {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: var(--space-md);
+      align-items: end;
+      margin-bottom: var(--space-md);
+    }
+    .glossary-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .glossary-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .glossary-term {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.125rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    /* Interactive Matching (Activity 3A) */
+    .match-board {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-lg);
+      margin-top: var(--space-md);
+    }
+    .match-col {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .match-item {
+      width: 100%;
+      text-align: left;
+      min-height: 52px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .match-item:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .match-item.is-selected {
+      background: var(--primary-container);
+      border-color: var(--outline);
+      font-weight: 600;
+    }
+    .match-item.is-matched {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+      color: var(--positive);
+      cursor: default;
+    }
+    .match-item.is-wrong {
+      background: var(--error-soft);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    /* Cases & Quiz Options */
+    .option-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      min-height: 48px;
+      padding: 0.65rem 1rem;
+      background: var(--background);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .option-btn.is-correct {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .option-btn.is-incorrect {
+      background: var(--error-soft);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .feedback-panel {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border-left: 4px solid var(--secondary);
+      background: var(--surface-container);
+      font-size: 0.95rem;
+    }
+    .feedback-panel.is-positive {
+      border-left-color: var(--positive);
+      background: var(--positive-soft);
+    }
+    .feedback-panel.is-error {
+      border-left-color: var(--error);
+      background: var(--error-soft);
+    }
+
+    /* Reflection Checklist */
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-xs) 0;
+      cursor: pointer;
+    }
+    .check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--secondary);
+      flex-shrink: 0;
+    }
+
+    /* Final Challenge & Diploma */
+    .diploma-card {
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+    }
+    .diploma-banner {
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .summary-callout {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      margin-bottom: var(--space-md);
+      font-size: 0.96rem;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .mission-hud,
+      .two-col-split,
+      .three-col-grid,
+      .match-board,
+      .glossary-toolbar {
+        grid-template-columns: 1fr;
+      }
+      .crash-steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .figure-card {
+        padding: var(--space-md);
+      }
+      .crash-steps {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- =========================================================
+         SECCIÓN 1: INICIO Y MISIÓN GAMIFICADA (IES ALQÁCERES)
+         ========================================================= -->
+    <header id="sec-inicio">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">
+            <i data-lucide="shield-alert" aria-hidden="true" style="width:14px;height:14px;"></i>
+            Misión 01 · Dossier ESO
+          </span>
+          <span class="dossier-meta">IES Alqáceres · Cáceres, Extremadura · Decreto 110/2022</span>
+        </div>
+        <span class="dossier-meta" id="hdr-rank">Rango: Aprendiz de Archivo</span>
+      </div>
+
+      <h1 class="title">Expediente 1919–1939: El ascenso de los regímenes totalitarios</h1>
+      <p class="standfirst">
+        Desde las aulas del IES Alqáceres en Cáceres abrimos el archivo del periodo de entreguerras. Tu misión consiste en investigar cómo el colapso económico de 1923 y 1929 debilitó las democracias europeas, comparar el fascismo italiano, el nazismo alemán y el estalinismo soviético, y defender los valores democráticos frente al autoritarismo.
+      </p>
+
+      <nav class="nav-strip" aria-label="Etapas de la misión">
+        <a href="#sec-inicio" class="nav-pill" id="nav-m1">01 · Inicio y misión</a>
+        <a href="#sec-contenidos" class="nav-pill" id="nav-m2">02 · Archivo y glosario</a>
+        <a href="#sec-practica" class="nav-pill" id="nav-m3">03 · Zona de práctica</a>
+        <a href="#sec-evaluacion" class="nav-pill" id="nav-m4">04 · Autoevaluación</a>
+        <a href="#sec-reto" class="nav-pill" id="nav-m5">05 · Reto final</a>
+      </nav>
+    </header>
+
+    <section class="mission-hud" aria-label="Panel de progreso y perfil de misión">
+      <div class="figure-card">
+        <div class="dossier-bar">
+          <span class="dossier-meta">Credencial de investigación · Geografía e Historia</span>
+          <span class="tag-chip is-secondary">DUA + Gamificación</span>
+        </div>
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: var(--space-md); align-items: end;">
+          <div class="field-group">
+            <label class="field-label" for="student-alias">Nombre o iniciales del agente</label>
+            <input type="text" id="student-alias" class="field-input" maxlength="40" placeholder="Ej. Lucía G. · 4.º A" oninput="saveProfile()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="student-course">Curso en el IES Alqáceres</label>
+            <select id="student-course" class="field-select" onchange="saveProfile()">
+              <option value="4.º ESO">4.º ESO (Historia Contemporánea)</option>
+              <option value="3.º ESO">3.º ESO (Geografía e Historia)</option>
+              <option value="Diversificación">Programa de Diversificación Curricular</option>
+            </select>
+          </div>
+        </div>
+        <div class="aside-box" style="margin-top: var(--space-md);">
+          <p class="muted-note" style="color: var(--on-surface);">
+            <strong>Contexto curricular (Decreto 110/2022 de Extremadura):</strong> Esta situación de aprendizaje trabaja la <em>competencia ciudadana</em>, el <em>espíritu crítico</em> y el respeto a los derechos humanos, el pluralismo político y la igualdad (Art. 11). Puedes completar los niveles a tu ritmo; tu avance se guarda automáticamente.
+          </p>
+        </div>
+      </div>
+
+      <div class="figure-card">
+        <div class="dossier-bar">
+          <span class="dossier-meta">Progreso de misión</span>
+          <span class="index-num" id="xp-display">0 / 500 XP</span>
+        </div>
+        <div class="value" id="hud-level-title">Nivel 1: Recluta de Cáceres</div>
+        <div class="xp-meter-track" role="progressbar" aria-valuemin="0" aria-valuemax="500" aria-valuenow="0" id="xp-progressbar">
+          <div class="xp-meter-fill" id="xp-bar-fill"></div>
+        </div>
+        <p class="muted-note" id="hud-next-step">Explora el archivo histórico y supera las actividades para desbloquear las cinco insignias.</p>
+        <div class="badge-row" id="badge-row">
+          <span class="mission-badge" id="badge-lectura">
+            <i data-lucide="book-open" aria-hidden="true" style="width:14px;height:14px;"></i>
+            Archivo leído
+          </span>
+          <span class="mission-badge" id="badge-parejas">
+            <i data-lucide="git-merge" aria-hidden="true" style="width:14px;height:14px;"></i>
+            Conceptos unidos
+          </span>
+          <span class="mission-badge" id="badge-casos">
+            <i data-lucide="search" aria-hidden="true" style="width:14px;height:14px;"></i>
+            Casos resueltos
+          </span>
+          <span class="mission-badge" id="badge-quiz">
+            <i data-lucide="check-circle" aria-hidden="true" style="width:14px;height:14px;"></i>
+            Test superado
+          </span>
+          <span class="mission-badge" id="badge-final">
+            <i data-lucide="award" aria-hidden="true" style="width:14px;height:14px;"></i>
+            Reto final
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Barra DUA de Representación y Accesibilidad -->
+    <section class="dua-toolbar" aria-label="Opciones de lectura y representación DUA">
+      <div>
+        <strong style="font-size:0.95rem;">Herramientas DUA (Representación accesible)</strong>
+        <p class="muted-note">Adapta la presentación de los contenidos a tu forma preferida de estudio.</p>
+      </div>
+      <div class="dua-controls">
+        <button type="button" class="btn btn-secondary" id="btn-dua-summary" aria-pressed="false" onclick="toggleDuaSummary()">
+          <i data-lucide="layers" aria-hidden="true" style="width:16px;height:16px;"></i>
+          Modo Resumen Visual
+        </button>
+        <button type="button" class="btn btn-secondary" id="btn-dua-easy" aria-pressed="false" onclick="toggleDuaEasyRead()">
+          <i data-lucide="eye" aria-hidden="true" style="width:16px;height:16px;"></i>
+          Lectura Espaciada
+        </button>
+        <a href="#glosario-clave" class="btn btn-secondary">
+          <i data-lucide="bookmark" aria-hidden="true" style="width:16px;height:16px;"></i>
+          Ir al Glosario
+        </a>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECCIÓN 2: CONTENIDOS ESTRUCTURADOS, ESQUEMAS Y GLOSARIO
+         ========================================================= -->
+    <section id="sec-contenidos" aria-labelledby="title-contenidos">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Nivel 02 · Archivo</span>
+          <span class="dossier-meta">DUA Representación · Contexto, esquemas y glosario</span>
+        </div>
+        <button type="button" class="btn btn-secondary" id="btn-mark-read" onclick="markArchiveRead()">
+          <i data-lucide="check" aria-hidden="true" style="width:16px;height:16px;"></i>
+          Marcar archivo leído (+50 XP)
+        </button>
+      </div>
+
+      <h2 class="section-title" id="title-contenidos">1. La antesala del miedo: hiperinflación de 1923 y Crack del 29</h2>
+
+      <div class="summary-callout">
+        <strong>Idea clave (Resumen Visual):</strong> Los totalitarismos no nacieron de la nada. Tras la Primera Guerra Mundial, dos sacudidas económicas —la hiperinflación alemana de 1923 y el hundimiento de Wall Street en 1929— destruyeron ahorros, dispararon el paro y extendieron la desesperación social, que líderes autoritarios aprovecharon para prometer orden y grandeza nacional a cambio de eliminar la democracia.
+      </div>
+
+      <div class="two-col-split">
+        <div>
+          <p class="prose">
+            En la Alemania de <strong>1923</strong>, la moneda perdió su valor de un día para otro. En mayo, un billete de medio millón de marcos compraba veinte kilos de carne; en julio aparecieron billetes de diez millones impresos por una sola cara para ahorrar costes. En octubre, la inflación alcanzó el <strong>29.000 %</strong> y los precios se duplicaban cada tres días: los obreros cobraban hasta tres veces al día y sus familias corrían a comprar con maletas o carretillas antes de que el dinero dejara de servir.
+          </p>
+          <p class="prose extended-detail">
+            Un billete de mil millones de marcos en octubre apenas pagaba tres huevos, y en noviembre el billete récord de cien mil millones equivalía a dos jarras de cerveza mientras una barra de pan costaba ocho mil millones. Muchas personas acabaron usando los fajos de papel moneda para empapelar paredes o alimentar estufas porque salía más barato que comprar leña.
+          </p>
+          <p class="prose">
+            Mientras Europa sufría las secuelas de la guerra, Estados Unidos vivió los <strong>Felices Años 20</strong> como primera potencia mundial. Sin embargo, el crédito fácil y la compra de acciones con dinero prestado (con un apalancamiento de <strong>1 a 10</strong>, invirtiendo diez veces más que el capital real) inflaron una burbuja especulativa. Dos de cada tres acciones en Wall Street se compraban a crédito.
+          </p>
+        </div>
+
+        <div class="figure-card">
+          <div class="dossier-bar">
+            <span class="dossier-meta">Gráfico 01 · Alemania 1923</span>
+            <span class="tag-chip is-error">Inflación 29.000 %</span>
+          </div>
+          <h3 class="subhead">Escalada de billetes durante la hiperinflación (en millones de marcos)</h3>
+          <p class="muted-note">Escala logarítmica para mostrar cómo se multiplicó el valor nominal de los billetes entre mayo y noviembre de 1923.</p>
+          <div class="chart-shell">
+            <canvas id="inflationChart" aria-label="Gráfico de la hiperinflación alemana en 1923"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Secuencia interactiva del Crack del 29 -->
+      <div class="figure-card" style="margin-top: var(--space-lg);">
+        <div class="dossier-bar">
+          <span class="dossier-meta">Esquema interactivo · Octubre de 1929</span>
+          <span class="tag-chip">Pulsa cada fase</span>
+        </div>
+        <h3 class="subhead">Del estallido en Wall Street a la Gran Depresión mundial</h3>
+        <div class="crash-steps" role="tablist" aria-label="Fases del Crack del 29">
+          <button type="button" class="crash-step-btn is-active" onclick="selectCrashStep(0)" id="crash-btn-0">
+            <span class="step-date">23 oct 1929</span>
+            <span class="step-title">Miércoles de aviso</span>
+          </button>
+          <button type="button" class="crash-step-btn" onclick="selectCrashStep(1)" id="crash-btn-1">
+            <span class="step-date">24 oct 1929</span>
+            <span class="step-title">Jueves Negro</span>
+          </button>
+          <button type="button" class="crash-step-btn" onclick="selectCrashStep(2)" id="crash-btn-2">
+            <span class="step-date">29 oct 1929</span>
+            <span class="step-title">Martes Negro</span>
+          </button>
+          <button type="button" class="crash-step-btn" onclick="selectCrashStep(3)" id="crash-btn-3">
+            <span class="step-date">1930–1933</span>
+            <span class="step-title">Gran Depresión</span>
+          </button>
+        </div>
+        <div class="aside-box" id="crash-detail-box" aria-live="polite">
+          <strong id="crash-detail-title">Miércoles 23 de octubre de 1929: primera sacudida (-7 %)</strong>
+          <p id="crash-detail-text" style="margin: var(--space-xs) 0 0 0;">
+            Después de años de subidas artificiales alejadas del valor real de las empresas, la Bolsa de Nueva York sufre un desplome cercano al 7 % en una sola sesión. Algunos inversores experimentados ya habían salido del mercado al detectar el sobrecalentamiento.
+          </p>
+        </div>
+      </div>
+
+      <!-- Bloque 2.2: Los tres regímenes -->
+      <h2 class="section-title" style="margin-top: var(--space-2xl);">2. Tres respuestas totalitarias frente a la democracia</h2>
+
+      <div class="summary-callout">
+        <strong>¿Qué es un régimen totalitario?</strong> Es un sistema político en el que el Estado pretende dirigir y controlar toda la vida pública y privada de la población mediante un <strong>partido único</strong>, un <strong>líder supremo</strong>, la <strong>abolición de las libertades individuales</strong> y la represión de cualquier oposición. Mussolini lo resumió así: <em>«Todo en el Estado, nada contra el Estado, nada fuera del Estado»</em>.
+      </div>
+
+      <div class="three-col-grid">
+        <article class="figure-card">
+          <div class="dossier-bar">
+            <span class="index-num">01</span>
+            <span class="dossier-meta">Italia · 1922</span>
+          </div>
+          <h3 class="subhead">Fascismo italiano</h3>
+          <p class="detail-copy">
+            <strong>Contexto:</strong> Tras 1919, Italia vive huelgas, paro y el sentimiento de «victoria mutilada». La clase media teme una revolución comunista ante un gobierno débil.
+          </p>
+          <p class="detail-copy">
+            <strong>Ascenso:</strong> <strong>Benito Mussolini</strong> funda el partido fascista (1919) y crea la milicia violenta de los <strong>Camisas Negras</strong>. En 1922 protagoniza la <strong>Marcha sobre Roma</strong> y el rey lo nombra Primer Ministro.
+          </p>
+          <p class="detail-copy extended-detail">
+            <strong>Rasgos:</strong> Exaltación nacionalista, líder único (<em>Il Duce</em>), prohibición de libertades, desfiles y saludo romano, y <strong>corporativismo económico</strong> que conserva la propiedad privada. Se alía más tarde con Hitler (Eje Roma-Berlín).
+          </p>
+        </article>
+
+        <article class="figure-card">
+          <div class="dossier-bar">
+            <span class="index-num">02</span>
+            <span class="dossier-meta">Alemania · 1933</span>
+          </div>
+          <h3 class="subhead">Nazismo alemán</h3>
+          <p class="detail-copy">
+            <strong>Contexto:</strong> Derrota en 1918, hiperinflación de 1923 y golpe brutal de la Gran Depresión tras 1929. En 1923 <strong>Adolf Hitler</strong> fracasa en Múnich y escribe en prisión <em>Mein Kampf</em> (<em>Mi lucha</em>).
+          </p>
+          <p class="detail-copy">
+            <strong>Ascenso:</strong> En enero de 1933, Hindenburg nombra canciller a Hitler. Tras el <strong>incendio del Reichstag</strong> (febrero de 1933), suspende las libertades, quema libros y prohíbe los demás partidos.
+          </p>
+          <p class="detail-copy extended-detail">
+            <strong>Rasgos:</strong> Racismo biológico (supuesta supremacía aria), antisemitismo extremo (culminado en la <strong>Noche de los Cristales Rotos</strong> de noviembre de 1938), militarismo, autopistas y rearme de la <em>Wehrmacht</em> hacia la Segunda Guerra Mundial.
+          </p>
+        </article>
+
+        <article class="figure-card">
+          <div class="dossier-bar">
+            <span class="index-num">03</span>
+            <span class="dossier-meta">URSS · 1924–1953</span>
+          </div>
+          <h3 class="subhead">Estalinismo soviético</h3>
+          <p class="detail-copy">
+            <strong>Contexto:</strong> Tras morir Lenin en 1924, <strong>Joseph Stalin</strong> vence a Trotsky («socialismo en un solo país» frente a revolución internacional) y concentra un poder autocrático.
+          </p>
+          <p class="detail-copy">
+            <strong>Control:</strong> Monopolio del <strong>Partido Comunista</strong>, culto a la personalidad, deportaciones y <strong>purgas</strong> contra disidentes dentro y fuera del partido (Trotsky fue asesinado en México en 1940).
+          </p>
+          <p class="detail-copy extended-detail">
+            <strong>Economía:</strong> Desde 1928, <strong>Planes Quinquenales</strong> y prohibición de la propiedad privada: prioridad a la industria pesada y <strong>colectivización forzada</strong> de la tierra con brutal expropiación de los campesinos medianos (<em>kulaks</em>).
+          </p>
+        </article>
+      </div>
+
+      <!-- Tabla comparativa con resaltado DUA -->
+      <div style="margin-top: var(--space-xl);">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-meta">Esquema comparativo · Haz clic en una fila para destacarla</span>
+          </div>
+          <div class="dua-controls">
+            <button type="button" class="btn btn-secondary" onclick="highlightRow(-1)">Quitar resaltado</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="dossier-table" aria-label="Tabla comparativa de los tres regímenes totalitarios">
+            <thead>
+              <tr>
+                <th scope="col">Dimensión</th>
+                <th scope="col">Fascismo italiano</th>
+                <th scope="col">Nazismo alemán</th>
+                <th scope="col">Estalinismo soviético</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr onclick="highlightRow(0)" style="cursor:pointer;">
+                <th scope="row">Líder y año clave</th>
+                <td>Benito Mussolini (<em>Il Duce</em>) · 1922 (Marcha sobre Roma)</td>
+                <td>Adolf Hitler (<em>Führer</em>) · 1933 (Canciller e incendio del Reichstag)</td>
+                <td>Joseph Stalin · 1924 (sucesión de Lenin) y 1928 (Plan Quinquenal)</td>
+              </tr>
+              <tr onclick="highlightRow(1)" style="cursor:pointer;">
+                <th scope="row">Partido y milicias</th>
+                <td>Partido Fascista único · Milicia de Camisas Negras</td>
+                <td>Partido Nacionalsocialista (NSDAP) · Milicias SA</td>
+                <td>Partido Comunista de la URSS (partido único y burocracia estatal)</td>
+              </tr>
+              <tr onclick="highlightRow(2)" style="cursor:pointer;">
+                <th scope="row">Base ideológica</th>
+                <td>Ultranacionalismo, anticomunismo y rechazo de la democracia</td>
+                <td>Racismo, antisemitismo, antiliberalismo y expansión militar</td>
+                <td>Evolución autoritaria del marxismo-leninismo («socialismo en un solo país»)</td>
+              </tr>
+              <tr onclick="highlightRow(3)" style="cursor:pointer;">
+                <th scope="row">Economía y propiedad</th>
+                <td>Corporativismo dirigido por el Estado <strong>conservando la propiedad privada</strong></td>
+                <td>Obras públicas (autopistas), rearme e impulso industrial</td>
+                <td><strong>Prohibición de propiedad privada</strong>; Planes Quinquenales, industria pesada y colectivización</td>
+              </tr>
+              <tr onclick="highlightRow(4)" style="cursor:pointer;">
+                <th scope="row">Represión y violencia</th>
+                <td>Violencia callejera contra socialistas, censura y supresión de derechos</td>
+                <td>Quema de libros, purgas universitarias y Noche de los Cristales Rotos (1938)</td>
+                <td>Purgas internas, deportaciones en masa y expropiación brutal de los <em>kulaks</em></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Línea temporal interactiva -->
+      <div class="figure-card" style="margin-top: var(--space-xl);">
+        <div class="dossier-bar">
+          <span class="dossier-meta">Línea temporal interactiva · 1919–1940</span>
+          <span class="tag-chip is-secondary">Cronología</span>
+        </div>
+        <h3 class="subhead">Hitos clave del periodo de entreguerras</h3>
+        <div class="timeline-rail" role="tablist" aria-label="Hitos históricos entre 1919 y 1940">
+          <button type="button" class="timeline-node is-active" onclick="selectTimeline(0)" id="tl-btn-0">1919</button>
+          <button type="button" class="timeline-node" onclick="selectTimeline(1)" id="tl-btn-1">1922</button>
+          <button type="button" class="timeline-node" onclick="selectTimeline(2)" id="tl-btn-2">1923</button>
+          <button type="button" class="timeline-node" onclick="selectTimeline(3)" id="tl-btn-3">1924</button>
+          <button type="button" class="timeline-node" onclick="selectTimeline(4)" id="tl-btn-4">1928</button>
+          <button type="button" class="timeline-node" onclick="selectTimeline(5)" id="tl-btn-5">1929</button>
+          <button type="button" class="timeline-node" onclick="selectTimeline(6)" id="tl-btn-6">1933</button>
+          <button type="button" class="timeline-node" onclick="selectTimeline(7)" id="tl-btn-7">1938</button>
+          <button type="button" class="timeline-node" onclick="selectTimeline(8)" id="tl-btn-8">1939–40</button>
+        </div>
+        <div class="aside-box" id="timeline-detail" aria-live="polite">
+          <strong id="tl-title">1919 · Posguerra en Europa y nacimiento del fascismo</strong>
+          <p id="tl-desc" style="margin: var(--space-xs) 0 0 0;">
+            Estados Unidos emerge como primera potencia tras la Primera Guerra Mundial. En Italia, el 23 de marzo de 1919, Benito Mussolini funda el partido fascista entre huelgas y temor al comunismo; en Alemania, Hitler ingresa en el partido que rebautizará como nacionalsocialista.
+          </p>
+        </div>
+      </div>
+
+      <!-- Glosario DUA interactivo -->
+      <div id="glosario-clave" style="margin-top: var(--space-xl);">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">Glosario DUA</span>
+            <span class="dossier-meta">Vocabulario histórico esencial</span>
+          </div>
+          <span class="dossier-meta" id="glossary-count">12 términos disponibles</span>
+        </div>
+
+        <div class="glossary-toolbar">
+          <div class="field-group">
+            <label class="field-label" for="glossary-search">Buscar término o palabra clave</label>
+            <input type="text" id="glossary-search" class="field-input" placeholder="Escribe p. ej. kulaks, apalancamiento, purga..." oninput="filterGlossary()">
+          </div>
+          <div class="glossary-filter-row" role="group" aria-label="Filtrar glosario por tema">
+            <button type="button" class="btn btn-secondary is-active" onclick="setGlossaryCategory('todos', this)">Todos</button>
+            <button type="button" class="btn btn-secondary" onclick="setGlossaryCategory('crisis', this)">Crisis</button>
+            <button type="button" class="btn btn-secondary" onclick="setGlossaryCategory('fascismo-nazismo', this)">Fascismo/Nazismo</button>
+            <button type="button" class="btn btn-secondary" onclick="setGlossaryCategory('estalinismo', this)">Estalinismo</button>
+          </div>
+        </div>
+
+        <div class="glossary-grid" id="glossary-grid"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECCIÓN 3: ZONA DE PRÁCTICA INTERACTIVA
+         ========================================================= -->
+    <section id="sec-practica" aria-labelledby="title-practica">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Nivel 03 · Práctica</span>
+          <span class="dossier-meta">DUA Acción y Expresión · Relacionar, casos y reflexión</span>
+        </div>
+        <span class="index-num" id="practice-xp-status">0 / 250 XP en práctica</span>
+      </div>
+      <h2 class="section-title" id="title-practica">Zona de entrenamiento: conecta conceptos, analiza casos y reflexiona</h2>
+
+      <!-- Actividad 3A: Relacionar conceptos (accesible por clic) -->
+      <div class="figure-card">
+        <div class="dossier-bar">
+          <span class="dossier-meta">Actividad 3A · Emparejamiento accesible (+80 XP)</span>
+          <span class="tag-chip" id="match-progress-chip">0 / 6 parejas</span>
+        </div>
+        <h3 class="subhead">Relaciona cada concepto histórico con su significado exacto</h3>
+        <p class="muted-note">Pulsa primero un término de la columna izquierda y después su definición en la columna derecha. No requiere arrastrar con el ratón.</p>
+
+        <div class="match-board">
+          <div class="match-col" id="match-left-col" aria-label="Términos históricos"></div>
+          <div class="match-col" id="match-right-col" aria-label="Definiciones históricas"></div>
+        </div>
+        <div class="feedback-panel" id="match-feedback" aria-live="polite" style="display:none;"></div>
+        <div style="margin-top: var(--space-md); display:flex; gap:var(--space-sm); flex-wrap:wrap;">
+          <button type="button" class="btn btn-secondary" onclick="resetMatching()">Reiniciar parejas</button>
+        </div>
+      </div>
+
+      <!-- Actividad 3B: Retos prácticos de análisis -->
+      <div class="figure-card" style="margin-top: var(--space-lg);">
+        <div class="dossier-bar">
+          <span class="dossier-meta">Actividad 3B · Retos prácticos de archivo (+90 XP)</span>
+          <span class="tag-chip" id="cases-progress-chip">0 / 3 casos</span>
+        </div>
+        <h3 class="subhead">Resuelve los tres expedientes de análisis histórico</h3>
+        <div class="card-grid" id="cases-container" style="margin-top: var(--space-md);"></div>
+      </div>
+
+      <!-- Actividad 3C: Reflexión crítica y ciudadanía (Decreto 110/2022) -->
+      <div class="figure-card" style="margin-top: var(--space-lg);">
+        <div class="dossier-bar">
+          <span class="dossier-meta">Actividad 3C · Reflexión crítica y valores cívicos (+80 XP)</span>
+          <span class="tag-chip is-secondary">Art. 11 Decreto 110/2022</span>
+        </div>
+        <h3 class="subhead">Del pasado totalitario a nuestro presente en Cáceres</h3>
+        <p class="prose">
+          En los años veinte y treinta, la crisis económica y el miedo llevaron a millones de personas a aceptar discursos que prometían soluciones rápidas eliminando las libertades, quemando libros o señalando a minorías como culpables. Responde con tus propias palabras (puedes apoyarte en los inicios guiados si lo necesitas).
+        </p>
+
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: var(--space-lg);">
+          <div class="field-group">
+            <label class="field-label" for="refl-1">1. ¿Por qué las crisis económicas de 1923 y 1929 facilitaron el apoyo a líderes autoritarios?</label>
+            <textarea id="refl-1" class="field-textarea" placeholder="Sugerencia de inicio: Cuando muchas familias perdieron sus ahorros y su empleo..." oninput="saveReflection()"></textarea>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="refl-2">2. ¿Qué señales de alerta debemos vigilar hoy como ciudadanía democrática en el IES Alqáceres?</label>
+            <textarea id="refl-2" class="field-textarea" placeholder="Sugerencia de inicio: Debemos rechazar el odio hacia grupos concretos, comprobar la información..." oninput="saveReflection()"></textarea>
+          </div>
+        </div>
+
+        <div class="aside-box" style="margin-top: var(--space-md);">
+          <strong style="display:block; margin-bottom: var(--space-xs);">Autocomprobación de tu reflexión (marca lo que hayas incluido):</strong>
+          <label class="check-item">
+            <input type="checkbox" id="chk-refl-1" onchange="saveReflection()">
+            <span>He conectado el desempleo o la pérdida de ahorros con la búsqueda de soluciones autoritarias.</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" id="chk-refl-2" onchange="saveReflection()">
+            <span>He mencionado al menos un mecanismo totalitario (censura, partido único, violencia contra minorías o propaganda).</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" id="chk-refl-3" onchange="saveReflection()">
+            <span>He defendido valores democráticos actuales como el pluralismo político, el diálogo y los derechos humanos.</span>
+          </label>
+          <div style="margin-top: var(--space-sm); display:flex; align-items:center; gap:var(--space-md); flex-wrap:wrap;">
+            <button type="button" class="btn" onclick="submitReflection()">Validar reflexión (+80 XP)</button>
+            <span class="muted-note" id="refl-status-msg" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECCIÓN 4: AUTOEVALUACIÓN INTERACTIVA CON RETROALIMENTACIÓN
+         ========================================================= -->
+    <section id="sec-evaluacion" aria-labelledby="title-eval">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Nivel 04 · Autoevaluación</span>
+          <span class="dossier-meta">Retroalimentación inmediata y explicativa (+150 XP)</span>
+        </div>
+        <span class="index-num" id="quiz-score-badge">0 / 8 respondidas</span>
+      </div>
+      <h2 class="section-title" id="title-eval">Comprueba lo aprendido con explicación inmediata</h2>
+      <p class="prose">
+        Selecciona una respuesta en cada pregunta. Tanto si aciertas como si te equivocas, recibirás una explicación histórica detallada para consolidar el aprendizaje antes del reto final.
+      </p>
+
+      <div id="quiz-container" style="display:grid; gap: var(--space-md);"></div>
+
+      <div class="aside-box" style="margin-top: var(--space-md); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:var(--space-md);">
+        <div>
+          <strong id="quiz-summary-title">Resultado de la autoevaluación</strong>
+          <p class="muted-note" id="quiz-summary-text">Responde las 8 preguntas para obtener la insignia de Test Superado (mínimo 5 aciertos).</p>
+        </div>
+        <button type="button" class="btn btn-secondary" id="btn-reset-quiz" data-armed="false" onclick="resetQuiz(this)">Reiniciar autoevaluación</button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECCIÓN 5: RETO FINAL GAMIFICADO Y DIPLOMA
+         ========================================================= -->
+    <section id="sec-reto" aria-labelledby="title-reto">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Nivel 05 · Reto Final</span>
+          <span class="dossier-meta">Operación Archivo Alqáceres (+100 XP)</span>
+        </div>
+        <span class="index-num" id="final-status-chip">0 / 5 documentos clasificados</span>
+      </div>
+
+      <h2 class="section-title" id="title-reto">Reto Final: Clasifica los cinco documentos desclasificados</h2>
+      <p class="prose">
+        Para cerrar el expediente del IES Alqáceres, identifica a qué proceso o régimen histórico pertenece cada uno de estos cinco testimonios reconstruidos a partir de las fuentes.
+      </p>
+
+      <div id="final-challenge-grid" style="display:grid; gap: var(--space-md);"></div>
+
+      <!-- Diploma / Credencial final -->
+      <div class="diploma-card" style="margin-top: var(--space-xl);" id="diploma-panel">
+        <div class="diploma-banner">
+          <div>
+            <span class="dossier-pill">Credencial del Expediente</span>
+            <h3 class="subhead" style="margin-top: var(--space-xs); margin-bottom:0;" id="diploma-agent-name">Agente de Historia · IES Alqáceres (Cáceres)</h3>
+            <p class="muted-note" id="diploma-course-label">4.º ESO · Extremadura</p>
+          </div>
+          <div style="text-align:right;">
+            <span class="dossier-meta">Puntuación total</span>
+            <div class="value" id="diploma-xp-total">0 XP</div>
+          </div>
+        </div>
+        <p id="diploma-message" class="prose" style="margin-bottom: var(--space-md);">
+          Completa los niveles y el reto final para emitir tu informe de misión y acreditar tu competencia histórica y ciudadana.
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap: var(--space-sm); align-items:center;">
+          <button type="button" class="btn btn-gold" onclick="exportMissionReport()">
+            <i data-lucide="download" aria-hidden="true" style="width:16px;height:16px;"></i>
+            Exportar informe de misión (.txt)
+          </button>
+          <button type="button" class="btn btn-secondary" id="btn-reset-all" data-armed="false" onclick="resetAllProgress(this)">
+            Reiniciar todo el progreso
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Nota de fuentes -->
+    <footer class="aside-box" style="margin-top: var(--space-lg);">
+      <span class="dossier-meta">Fuentes y marco curricular</span>
+      <p class="muted-note" style="margin-top: var(--space-xs);">
+        Contenidos elaborados a partir del <em>Decreto 110/2022, de 22 de agosto</em>, de ordenación y currículo de la ESO en Extremadura (DOE n.º 164, con sus modificaciones vigentes) y materiales divulgativos sobre la hiperinflación alemana de 1923, el Crack del 29 y la Gran Depresión, los regímenes totalitarios, el fascismo italiano, el nazismo alemán y el estalinismo soviético.
+      </p>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    /* =========================================================
+       DATOS DEL EXPEDIENTE (TODO EN BACKTICKS)
+       ========================================================= */
+    const CRASH_STEPS = [
+      {
+        title: `Miércoles 23 de octubre de 1929: primera sacudida (-7 %)`,
+        text: `Después de años de subidas artificiales alejadas del valor real de las empresas, la Bolsa de Nueva York sufre un desplome cercano al 7 % en una sola sesión. Algunos inversores experimentados como Joseph Kennedy ya se habían retirado al notar la burbuja.`
+      },
+      {
+        title: `Jueves Negro (24 de octubre): el pánico en Wall Street`,
+        text: `En pocos minutos se cursan órdenes de venta de un millón de títulos y algunas acciones caen a un tercio de su valor sin encontrar comprador. Los agentes reclaman garantías por las compras a crédito, la policía protege la bolsa y grandes banqueros (JP Morgan, Chase, Rockefeller) compran valores fiables («blue chips») para frenar la caída.`
+      },
+      {
+        title: `Martes Negro (29 de octubre): el colapso definitivo`,
+        text: `La tregua dura poco: el índice bursátil registra la mayor caída en una sola jornada de la historia de Nueva York. Los precios siguen bajando hasta enero de 1930 y el gobierno de Herbert Hoover no logra detener el golpe.`
+      },
+      {
+        title: `1930–1933: La Gran Depresión cruza el océano`,
+        text: `Quiebran 3.000 bancos en dos años y millones de familias pierden sus ahorros; cierran fábricas, crece el paro y surgen barrios de chabolas. La crisis se extiende a Sudamérica, Australia y Europa: Gran Bretaña abandona el patrón oro, sube el paro en Francia y en Alemania el malestar impulsa a Adolf Hitler.`
+      }
+    ];
+
+    const TIMELINE_EVENTS = [
+      {
+        title: `1919 · Posguerra en Europa y fundación del partido fascista`,
+        desc: `Estados Unidos emerge como primera potencia tras la Primera Guerra Mundial. El 23 de marzo, Benito Mussolini funda el Partido Fascista en Italia frente a las huelgas y el miedo al comunismo. En Alemania, Adolf Hitler se une al grupo que convertirá en partido nacionalsocialista.`
+      },
+      {
+        title: `1922 · La Marcha sobre Roma lleva a Mussolini al poder`,
+        desc: `Mussolini moviliza a su milicia de Camisas Negras hacia Roma. Ante el temor a una guerra civil, el rey de Italia disuelve el gobierno y nombra Primer Ministro a Mussolini, quien pronto implanta una dictadura totalitaria.`
+      },
+      {
+        title: `1923 · Hiperinflación del 29.000 % en Alemania y Putsch de Múnich`,
+        desc: `Los precios alemanes se duplican cada tres días y el billete récord alcanza los 100.000 millones de marcos en noviembre. En ese clima de desesperación, Hitler intenta un golpe en una taberna de Múnich; es encarcelado y escribe «Mein Kampf».`
+      },
+      {
+        title: `1924 · Muere Lenin y comienza el ascenso de Stalin`,
+        desc: `Tras el fallecimiento de Lenin en la URSS, se abre una lucha por el poder entre Joseph Stalin («socialismo en un solo país») y Trotsky (revolución internacional). Stalin acabará eliminando a Trotsky y consolidando una autocracia.`
+      },
+      {
+        title: `1928 · Primer Plan Quinquenal en la Unión Soviética`,
+        desc: `Stalin impone una economía centralizada y planificada por el Estado en ciclos de cinco años. Se prohíbe la propiedad privada de tierras, fábricas y transportes, priorizando la industria pesada y forzando la colectivización agraria.`
+      },
+      {
+        title: `1929 · Crack de Wall Street (octubre)`,
+        desc: `Estalla la burbuja especulativa financiada con crédito fácil y apalancamiento 1 a 10. Tras el Jueves Negro (24) y el Martes Negro (29), el derrumbe financiero arrastra a bancos, industrias y empleos en medio mundo.`
+      },
+      {
+        title: `1933 · Hitler canciller e incendio del Reichstag`,
+        desc: `El 30 de enero, Hindenburg nombra canciller a Hitler. El 27 de febrero arde el Reichstag y Hitler logra suspender las libertades fundamentales, purgar universidades, quemar libros y prohibir todos los partidos salvo el partido nazi.`
+      },
+      {
+        title: `1938 · La Noche de los Cristales Rotos (9–10 de noviembre)`,
+        desc: `La violencia antisemita alcanza un punto extremo en Alemania: grupos organizados incendian sinagogas, destruyen y saquean tiendas judías en todo el país, anticipando la tragedia de la Segunda Guerra Mundial.`
+      },
+      {
+        title: `1939–1940 · Estallido de la guerra y asesinato de Trotsky`,
+        desc: `Tras el rearme alemán (probado en la Guerra Civil Española) y el Eje Roma-Berlín, comienza la Segunda Guerra Mundial en 1939. En 1940, Stalin ordena asesinar en México a su antiguo rival León Trotsky.`
+      }
+    ];
+
+    const GLOSSARY_ITEMS = [
+      {
+        term: `Totalitarismo`,
+        cat: `fascismo-nazismo`,
+        tag: `Concepto clave`,
+        def: `Régimen político en el que un partido único y su líder concentran todo el poder, suprimen los derechos individuales y pretenden controlar toda la vida pública y privada.`
+      },
+      {
+        term: `Hiperinflación`,
+        cat: `crisis`,
+        tag: `Crisis económica`,
+        def: `Subida descontrolada y rapidísima de los precios que destruye el valor del dinero. En Alemania (1923) alcanzó el 29.000 % y los precios se duplicaban cada tres días.`
+      },
+      {
+        term: `Apalancamiento (1 a 10)`,
+        cat: `crisis`,
+        tag: `Crisis económica`,
+        def: `Mecanismo de endeudamiento en bolsa por el que una persona invertía hasta diez veces más dinero del que poseía realmente, multiplicando el riesgo cuando los precios cayeron en 1929.`
+      },
+      {
+        term: `Crack del 29 y Gran Depresión`,
+        cat: `crisis`,
+        tag: `Crisis económica`,
+        def: `Hundimiento de la Bolsa de Nueva York en octubre de 1929 seguido de una grave crisis mundial con quiebras bancarias (3.000 bancos cerrados), paro masivo y cierre de fábricas.`
+      },
+      {
+        term: `Blue chips`,
+        cat: `crisis`,
+        tag: `Crisis económica`,
+        def: `Acciones de grandes empresas consideradas muy fiables. Los banqueros de Nueva York compraron blue chips el Jueves Negro para intentar frenar el pánico sin éxito duradero.`
+      },
+      {
+        term: `Camisas Negras`,
+        cat: `fascismo-nazismo`,
+        tag: `Fascismo italiano`,
+        def: `Milicia privada armada fundada por Benito Mussolini que usó la violencia contra socialistas y protagonizó la Marcha sobre Roma en 1922.`
+      },
+      {
+        term: `Corporativismo`,
+        cat: `fascismo-nazismo`,
+        tag: `Fascismo italiano`,
+        def: `Organización económica del fascismo italiano en la que el Estado encuadra a empresarios y trabajadores conservando la propiedad privada.`
+      },
+      {
+        term: `SA (Secciones de Asalto)`,
+        cat: `fascismo-nazismo`,
+        tag: `Nazismo alemán`,
+        def: `Milicia paramilitar del partido nazi, organizada inicialmente por Ernst Röhm, usada para intimidar rivales políticos y exhibir fuerza en desfiles.`
+      },
+      {
+        term: `Noche de los Cristales Rotos`,
+        cat: `fascismo-nazismo`,
+        tag: `Nazismo alemán`,
+        def: `Oleada de violencia antisemita en Alemania (9 y 10 de noviembre de 1938) en la que se incendiaron sinagogas y se saquearon comercios judíos.`
+      },
+      {
+        term: `Planes Quinquenales`,
+        cat: `estalinismo`,
+        tag: `Estalinismo`,
+        def: `Programas económicos de cinco años dirigidos por el Estado soviético desde 1928 para fijar metas obligatorias y acelerar la industria pesada.`
+      },
+      {
+        term: `Kulaks`,
+        cat: `estalinismo`,
+        tag: `Estalinismo`,
+        def: `Propietarios agrícolas medianos surgidos antes de Stalin que fueron brutalmente expropiados y expulsados durante la colectivización forzada de las tierras.`
+      },
+      {
+        term: `Purgas y culto a la personalidad`,
+        cat: `estalinismo`,
+        tag: `Estalinismo`,
+        def: `Persecuciones, encarcelamientos y ejecuciones de opositores reales o sospechosos dentro del Partido Comunista, unidas a la exaltación absoluta de la figura de Stalin.`
+      }
+    ];
+
+    const MATCH_PAIRS = [
+      { id: `p1`, left: `Camisas Negras`, right: `Milicia violenta de Mussolini en la Marcha sobre Roma (1922)` },
+      { id: `p2`, left: `Planes Quinquenales`, right: `Planificación económica estatal de 5 años iniciada por Stalin en 1928` },
+      { id: `p3`, left: `Noche de los Cristales Rotos`, right: `Ataque nazi de noviembre de 1938 con quema de sinagogas y saqueos` },
+      { id: `p4`, left: `Apalancamiento 1 a 10`, right: `Invertir en Wall Street diez veces más dinero del capital real propio` },
+      { id: `p5`, left: `Corporativismo fascista`, right: `Control económico estatal que mantiene la propiedad privada en Italia` },
+      { id: `p6`, left: `Kulaks`, right: `Campesinos medianos expropiados durante la colectivización soviética` }
+    ];
+
+    const CASE_STUDIES = [
+      {
+        id: `case1`,
+        label: `Caso 01 · Berlín, octubre de 1923`,
+        question: `Una trabajadora alemana recibe su salario tres veces al día y sale corriendo con una carretilla a comprar pan. ¿Cuál es la causa directa?`,
+        options: [
+          `La hiperinflación del 29.000 % hacía que los precios se duplicaran cada tres días y el dinero perdiera valor en horas.`,
+          `El gobierno había prohibido la propiedad privada mediante un Plan Quinquenal.`,
+          `Los bancos de Nueva York habían cerrado el día anterior tras el Martes Negro.`
+        ],
+        correct: 0,
+        explanation: `Exacto: en octubre de 1923 Alemania sufría una hiperinflación extrema (29.000 %). Cobrar varias veces al día era la única forma de comprar comida antes de que el marco perdiera aún más valor.`
+      },
+      {
+        id: `case2`,
+        label: `Caso 02 · Nueva York, octubre de 1929`,
+        question: `El Jueves Negro, grandes banqueros compran acciones «blue chips» para calmar el mercado, pero días después llega el Martes Negro. ¿Por qué no bastó esa medida?`,
+        options: [
+          `Porque la burbuja se apoyaba en compras a crédito (dos tercios de las acciones) y la pérdida de confianza provocó ventas masivas imparables.`,
+          `Porque Alemania invadió Estados Unidos tras abandonar el patrón oro.`,
+          `Porque la Reserva Federal subió los salarios tres veces al día.`
+        ],
+        correct: 0,
+        explanation: `Correcto: cuando se rompió la confianza, nadie podía cubrir las deudas de las acciones compradas a crédito ni frenar el pánico vendedor, desencadenando la Gran Depresión.`
+      },
+      {
+        id: `case3`,
+        label: `Caso 03 · Roma (1922) vs. Berlín (1933)`,
+        question: `¿Qué diferencia hubo entre la forma en que Mussolini y Hitler accedieron inicialmente al gobierno?`,
+        options: [
+          `Mussolini presionó con la Marcha sobre Roma (1922) y Hitler fue nombrado canciller por Hindenburg en 1933 antes de suprimir las libertades tras el incendio del Reichstag.`,
+          `Ambos ganaron sin violencia y mantuvieron todos los partidos políticos democráticos.`,
+          `Hitler abolió la propiedad privada y Mussolini creó las granjas colectivas para kulaks.`
+        ],
+        correct: 0,
+        explanation: `Muy bien: tras fracasar en Múnich en 1923, Hitler optó por alcanzar el poder por vías legales y fue nombrado canciller en 1933, destruyendo enseguida la democracia desde dentro.`
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        id: `q1`,
+        topic: `Hiperinflación 1923`,
+        prompt: `1. Durante el pico de la hiperinflación alemana de octubre y noviembre de 1923, ¿qué ocurrió con el dinero?`,
+        options: [
+          `Se duplicaron los precios cada tres días y un billete de mil millones de marcos apenas compraba tres huevos.`,
+          `El marco alemán aumentó su valor frente al oro gracias a la Bolsa de Nueva York.`,
+          `Solo se prohibió imprimir billetes mayores de cien marcos.`
+        ],
+        correct: 0,
+        feedbackOk: `¡Correcto! En octubre de 1923 la inflación alcanzó el 29.000 % y el billete de mil millones solo valía para tres huevos; en noviembre el récord llegó a 100.000 millones de marcos.`,
+        feedbackErr: `Revisa los datos de 1923: el dinero se devaluó tanto que los precios se duplicaban cada tres días y los billetes llegaron a valer menos que la madera para calentar estufas.`
+      },
+      {
+        id: `q2`,
+        topic: `Crack del 29`,
+        prompt: `2. ¿Qué factor alimentó la burbuja bursátil de los años veinte en Estados Unidos antes del Crack de 1929?`,
+        options: [
+          `El crédito fácil, tipos de interés bajos de la Reserva Federal y la compra de dos tercios de las acciones con dinero prestado.`,
+          `La colectivización forzosa de las fábricas estadounidenses.`,
+          `El cierre inmediato de todas las agencias de corretaje en 1922.`
+        ],
+        correct: 0,
+        feedbackOk: `¡Exacto! Las agencias permitían un apalancamiento de 1 a 10 y el crédito barato impulsó una demanda artificial muy por encima del valor real de las empresas.`,
+        feedbackErr: `Recuerda que en los Felices Años 20 se extendió el «compre ahora y pague después» y cerca de dos terceras partes de las acciones se adquirían con préstamos.`
+      },
+      {
+        id: `q3`,
+        topic: `Gran Depresión`,
+        prompt: `3. ¿Qué consecuencia política tuvo en Europa el contagio de la Gran Depresión tras 1929?`,
+        options: [
+          `Aumentó el paro y la crispación social, especialmente en Alemania, lo que favoreció el ascenso de Adolf Hitler.`,
+          `Consolidó democracias estables en Italia, Alemania y la Unión Soviética.`,
+          `Hizo que Gran Bretaña adoptara la moneda alemana como patrón único.`
+        ],
+        correct: 0,
+        feedbackOk: `¡Bien visto! La crisis global disparó el paro en Europa (Gran Bretaña abandonó el patrón oro) y agravó la crispación alemana que impulsó al nazismo.`,
+        feedbackErr: `No olvides la conexión económica-política: la Gran Depresión hundió el empleo en Europa y alimentó el descontento del que se aprovechó Hitler en Alemania.`
+      },
+      {
+        id: `q4`,
+        topic: `Totalitarismo`,
+        prompt: `4. ¿Qué rasgo define a todos los regímenes totalitarios de entreguerras (fascismo, nazismo y estalinismo)?`,
+        options: [
+          `Partido único, líder supremo, supresión de libertades individuales y control estatal de la vida social y privada.`,
+          `Alternancia libre entre varios partidos políticos en el Parlamento.`,
+          `Respeto garantizado a la libertad de prensa y a las minorías.`
+        ],
+        correct: 0,
+        feedbackOk: `¡Correcto! Pese a sus diferencias ideológicas, los tres compartieron la concentración absoluta del poder, la censura y la represión de la disidencia.`,
+        feedbackErr: `Un régimen totalitario se opone precisamente al pluralismo democrático: impone partido único, abolición de derechos individuales y control total sobre la sociedad.`
+      },
+      {
+        id: `q5`,
+        topic: `Fascismo italiano`,
+        prompt: `5. ¿Cómo trató el fascismo de Benito Mussolini la propiedad privada y la economía?`,
+        options: [
+          `Implantó un corporativismo económico dirigido por el Estado, pero conservando la propiedad privada.`,
+          `Eliminó toda propiedad privada mediante Planes Quinquenales soviéticos.`,
+          `Mantuvo sindicatos libres y huelgas legales sin intervención estatal.`
+        ],
+        correct: 0,
+        feedbackOk: `¡Exacto! A diferencia del estalinismo, el fascismo italiano aplicó el corporativismo manteniendo la propiedad privada bajo control nacionalista.`,
+        feedbackErr: `Cuidado con no confundir regímenes: quien abolió la propiedad privada fue el estalinismo en la URSS; el fascismo italiano la conservó dentro del corporativismo.`
+      },
+      {
+        id: `q6`,
+        topic: `Nazismo alemán`,
+        prompt: `6. ¿Qué ocurrió tras el incendio del Reichstag el 27 de febrero de 1933 en Alemania?`,
+        options: [
+          `Hitler consiguió suspender las libertades fundamentales, purgar universidades, quemar libros y prohibir los demás partidos.`,
+          `El presidente Hindenburg destituyó a Hitler y restauró la democracia plena.`,
+          `Se convocaron elecciones pluripartidistas sin censura ni milicias.`
+        ],
+        correct: 0,
+        feedbackOk: `¡Muy bien! El incendio del Reichstag sirvió de pretexto para eliminar los derechos constitucionales y consolidar la dictadura de partido único.`,
+        feedbackErr: `Aquel episodio fue decisivo para destruir la República de Weimar: permitió suspender libertades, quemar libros contrarios al régimen y suprimir la oposición.`
+      },
+      {
+        id: `q7`,
+        topic: `Estalinismo`,
+        prompt: `7. En la URSS de Stalin, ¿qué consecuencia directa tuvo el Primer Plan Quinquenal (1928) y la colectivización forzada?`,
+        options: [
+          `Una rápida industrialización pesada junto a la expropiación brutal de los kulaks y un considerable retraso de la agricultura.`,
+          `La devolución de fábricas y tierras a propietarios privados extranjeros.`,
+          `El fin de las purgas dentro del Partido Comunista y la vuelta de Trotsky al poder.`
+        ],
+        correct: 0,
+        feedbackOk: `¡Correcto! La URSS se industrializó rápidamente subordinando la agricultura y reprimiendo con dureza a millones de campesinos medianos (kulaks).`,
+        feedbackErr: `Recuerda que Stalin prohibió la propiedad privada, priorizó la industria pesada y expropió a los kulaks, causando un fuerte retraso agrícola y millones de víctimas.`
+      },
+      {
+        id: `q8`,
+        topic: `Valores democráticos (DUA)`,
+        prompt: `8. Según el currículo extremeño (Decreto 110/2022), ¿por qué estudiamos el ascenso de los totalitarismos en la ESO?`,
+        options: [
+          `Para desarrollar el sentido crítico, rechazar la discriminación y valorar la libertad, el pluralismo y los derechos humanos.`,
+          `Para memorizar fechas sin relación alguna con la sociedad actual.`,
+          `Para justificar la supresión de libertades en épocas de crisis.`
+        ],
+        correct: 0,
+        feedbackOk: `¡Excelente! La historia nos da herramientas críticas para reconocer los discursos de odio y proteger la convivencia democrática en Cáceres y en cualquier lugar.`,
+        feedbackErr: `El artículo 11 del Decreto 110/2022 subraya la importancia del espíritu crítico, los derechos humanos, la igualdad y el pluralismo democrático.`
+      }
+    ];
+
+    const FINAL_CLUES = [
+      {
+        id: `f1`,
+        code: `Documento A`,
+        quote: `«Todo en el Estado, nada contra el Estado, nada fuera del Estado. Nuestras escuadras uniformadas marcharán hacia la capital para acabar con el caos.»`,
+        options: [`Fascismo italiano (Mussolini)`, `Estalinismo soviético (Stalin)`, `Crack del 29 (EE. UU.)`],
+        correct: 0
+      },
+      {
+        id: `f2`,
+        code: `Documento B`,
+        quote: `«Los precios se duplican cada tres días. Mi mujer ha ido con una carretilla a cobrar mi jornada del mediodía antes de que el marco no compre ni tres huevos.»`,
+        options: [`Hiperinflación alemana de 1923`, `Planes Quinquenales de 1928`, `Noche de los Cristales Rotos`],
+        correct: 0
+      },
+      {
+        id: `f3`,
+        code: `Documento C`,
+        quote: `«Suspendemos las libertades fundamentales tras el incendio del Parlamento, quemamos libros de autores marxistas y pacifistas y desatamos la violencia de la Noche de los Cristales Rotos.»`,
+        options: [`Nazismo alemán (Hitler)`, `Fascismo italiano (Mussolini)`, `Felices Años 20`],
+        correct: 0
+      },
+      {
+        id: `f4`,
+        code: `Documento D`,
+        quote: `«Prohibimos la propiedad privada de tierras y fábricas, priorizamos la industria pesada mediante planes cada cinco años y expropiamos a los kulaks.»`,
+        options: [`Estalinismo soviético (Stalin)`, `Nazismo alemán (Hitler)`, `Corporativismo italiano`],
+        correct: 0
+      },
+      {
+        id: `f5`,
+        code: `Documento E`,
+        quote: `«Dos de cada tres acciones se compraron a crédito. El Martes Negro rompió la burbuja y 3.000 bancos quebraron en los dos años siguientes.»`,
+        options: [`Crack del 29 y Gran Depresión`, `Hiperinflación alemana de 1923`, `Marcha sobre Roma`],
+        correct: 0
+      }
+    ];
+
+    /* =========================================================
+       ESTADO PERSISTENTE DE LA APLICACIÓN
+       ========================================================= */
+    const DEFAULT_STATE = {
+      alias: ``,
+      course: `4.º ESO`,
+      duaSummary: false,
+      duaEasy: false,
+      archiveRead: false,
+      matchedIds: [],
+      casesSolved: {},
+      refl1: ``,
+      refl2: ``,
+      reflChecks: [false, false, false],
+      reflDone: false,
+      quizAnswers: {},
+      finalAnswers: {}
+    };
+
+    function cloneDefaultState() {
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    let appState = cloneDefaultState();
+    let selectedLeftId = null;
+    let shuffledRight = [];
+    let inflationChartInstance = null;
+
+    function getCssToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function computeXP() {
+      let xp = 0;
+      if (appState.archiveRead) xp += 50;
+      if (appState.matchedIds.length === MATCH_PAIRS.length) xp += 80;
+      let caseCount = 0;
+      CASE_STUDIES.forEach(function (c) {
+        if (appState.casesSolved[c.id] === c.correct) caseCount += 1;
+      });
+      xp += caseCount * 30;
+      if (appState.reflDone) xp += 80;
+      let quizCorrect = 0;
+      QUIZ_QUESTIONS.forEach(function (q) {
+        if (appState.quizAnswers[q.id] === q.correct) quizCorrect += 1;
+      });
+      xp += Math.round((quizCorrect / QUIZ_QUESTIONS.length) * 150);
+      let finalCorrect = 0;
+      FINAL_CLUES.forEach(function (c) {
+        if (appState.finalAnswers[c.id] === c.correct) finalCorrect += 1;
+      });
+      xp += finalCorrect * 20;
+      return Math.min(500, xp);
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        await window.notebookAppApi.setAppState(appState);
+      }
+    }
+
+    /* =========================================================
+       DUA Y PERFIL
+       ========================================================= */
+    function saveProfile() {
+      const aliasEl = document.getElementById('student-alias');
+      const courseEl = document.getElementById('student-course');
+      if (aliasEl) appState.alias = aliasEl.value;
+      if (courseEl) appState.course = courseEl.value;
+      updateHudUI();
+      persistState();
+    }
+
+    function toggleDuaSummary() {
+      appState.duaSummary = !appState.duaSummary;
+      applyDuaClasses();
+      persistState();
+    }
+
+    function toggleDuaEasyRead() {
+      appState.duaEasy = !appState.duaEasy;
+      applyDuaClasses();
+      persistState();
+    }
+
+    function applyDuaClasses() {
+      document.body.classList.toggle('dua-summary-mode', Boolean(appState.duaSummary));
+      document.body.classList.toggle('dua-easy-read', Boolean(appState.duaEasy));
+      const btnSum = document.getElementById('btn-dua-summary');
+      const btnEasy = document.getElementById('btn-dua-easy');
+      if (btnSum) {
+        btnSum.setAttribute('aria-pressed', String(Boolean(appState.duaSummary)));
+        btnSum.classList.toggle('is-active', Boolean(appState.duaSummary));
+      }
+      if (btnEasy) {
+        btnEasy.setAttribute('aria-pressed', String(Boolean(appState.duaEasy)));
+        btnEasy.classList.toggle('is-active', Boolean(appState.duaEasy));
+      }
+    }
+
+    function markArchiveRead() {
+      appState.archiveRead = true;
+      updateHudUI();
+      persistState();
+    }
+
+    /* =========================================================
+       GRÁFICO HIPERINFLACIÓN 1923 (CHART.JS)
+       ========================================================= */
+    function renderInflationChart() {
+      const canvas = document.getElementById('inflationChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+      if (inflationChartInstance) {
+        inflationChartInstance.destroy();
+      }
+
+      const dataColor = getCssToken('--data-4') || '#b84a39';
+      const gridColor = getCssToken('--outline-variant') || '#dedad0';
+      const textColor = getCssToken('--on-surface-variant') || '#56585c';
+
+      inflationChartInstance = new Chart(canvas, {
+        type: 'bar',
+        data: {
+          labels: [`May 1923 (20 kg carne)`, `Jul 1923 (1 cara)`, `Oct 1923 (3 huevos)`, `Nov 1923 (2 cervezas)`],
+          datasets: [{
+            label: `Denominación del billete (millones de marcos)`,
+            data: [0.5, 10, 1000, 100000],
+            backgroundColor: dataColor,
+            borderRadius: 2
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: function (ctx) {
+                  return `${ctx.parsed.y.toLocaleString('es-ES')} millones de marcos`;
+                }
+              }
+            }
+          },
+          scales: {
+            y: {
+              type: 'logarithmic',
+              grid: { color: gridColor },
+              ticks: {
+                color: textColor,
+                callback: function (value) {
+                  if (value === 1 || value === 10 || value === 100 || value === 1000 || value === 10000 || value === 100000) {
+                    return `${value.toLocaleString('es-ES')} M`;
+                  }
+                  return '';
+                }
+              }
+            },
+            x: {
+              grid: { display: false },
+              ticks: { color: textColor }
+            }
+          }
+        }
+      });
+    }
+
+    /* =========================================================
+       CONTROLES DE CONTENIDO (CRACK, TABLA, TIMELINE, GLOSARIO)
+       ========================================================= */
+    function selectCrashStep(idx) {
+      const item = CRASH_STEPS[idx];
+      if (!item) return;
+      for (let i = 0; i < CRASH_STEPS.length; i += 1) {
+        const b = document.getElementById(`crash-btn-${i}`);
+        if (b) b.classList.toggle('is-active', i === idx);
+      }
+      const titleEl = document.getElementById('crash-detail-title');
+      const textEl = document.getElementById('crash-detail-text');
+      if (titleEl) titleEl.textContent = item.title;
+      if (textEl) textEl.textContent = item.text;
+    }
+
+    function highlightRow(rowIdx) {
+      const rows = document.querySelectorAll('.dossier-table tbody tr');
+      rows.forEach(function (tr, i) {
+        tr.classList.toggle('is-highlighted', i === rowIdx);
+      });
+    }
+
+    function selectTimeline(idx) {
+      const ev = TIMELINE_EVENTS[idx];
+      if (!ev) return;
+      for (let i = 0; i < TIMELINE_EVENTS.length; i += 1) {
+        const btn = document.getElementById(`tl-btn-${i}`);
+        if (btn) btn.classList.toggle('is-active', i === idx);
+      }
+      const titleEl = document.getElementById('tl-title');
+      const descEl = document.getElementById('tl-desc');
+      if (titleEl) titleEl.textContent = ev.title;
+      if (descEl) descEl.textContent = ev.desc;
+    }
+
+    let currentGlossaryCategory = 'todos';
+
+    function setGlossaryCategory(cat, btn) {
+      currentGlossaryCategory = cat;
+      const buttons = document.querySelectorAll('.glossary-filter-row .btn');
+      buttons.forEach(function (b) { b.classList.remove('is-active'); });
+      if (btn) btn.classList.add('is-active');
+      filterGlossary();
+    }
+
+    function filterGlossary() {
+      const searchEl = document.getElementById('glossary-search');
+      const gridEl = document.getElementById('glossary-grid');
+      const countEl = document.getElementById('glossary-count');
+      if (!gridEl) return;
+
+      const query = searchEl ? searchEl.value.trim().toLowerCase() : '';
+      const filtered = GLOSSARY_ITEMS.filter(function (item) {
+        const matchesCat = currentGlossaryCategory === 'todos' || item.cat === currentGlossaryCategory;
+        const matchesText = !query || item.term.toLowerCase().includes(query) || item.def.toLowerCase().includes(query);
+        return matchesCat && matchesText;
+      });
+
+      if (countEl) {
+        countEl.textContent = `${filtered.length} términos mostrados`;
+      }
+
+      if (filtered.length === 0) {
+        gridEl.innerHTML = `<div class="aside-box"><p class="muted-note">No hay términos que coincidan con tu búsqueda. Prueba con otra palabra o selecciona «Todos».</p></div>`;
+        return;
+      }
+
+      gridEl.innerHTML = filtered.map(function (item) {
+        return `
+          <article class="glossary-card">
+            <div><span class="tag-chip is-secondary">${item.tag}</span></div>
+            <h4 class="glossary-term">${item.term}</h4>
+            <p class="muted-note" style="color:var(--on-surface);">${item.def}</p>
+          </article>
+        `;
+      }).join('');
+    }
+
+    /* =========================================================
+       ACTIVIDAD 3A: RELACIONAR CONCEPTOS
+       ========================================================= */
+    function initShuffledRight() {
+      shuffledRight = [
+        MATCH_PAIRS[3],
+        MATCH_PAIRS[0],
+        MATCH_PAIRS[5],
+        MATCH_PAIRS[1],
+        MATCH_PAIRS[4],
+        MATCH_PAIRS[2]
+      ];
+    }
+
+    function renderMatching() {
+      const leftCol = document.getElementById('match-left-col');
+      const rightCol = document.getElementById('match-right-col');
+      const chipEl = document.getElementById('match-progress-chip');
+      if (!leftCol || !rightCol) return;
+
+      if (shuffledRight.length === 0) initShuffledRight();
+
+      leftCol.innerHTML = MATCH_PAIRS.map(function (p) {
+        const isMatched = appState.matchedIds.includes(p.id);
+        const isSelected = selectedLeftId === p.id;
+        return `
+          <button type="button"
+            class="match-item ${isMatched ? 'is-matched' : ''} ${isSelected ? 'is-selected' : ''}"
+            ${isMatched ? 'disabled' : ''}
+            onclick="selectMatchLeft('${p.id}')">
+            <span><strong>${p.left}</strong></span>
+            <span class="dossier-meta">${isMatched ? 'Unido' : (isSelected ? 'Seleccionado' : 'Elegir')}</span>
+          </button>
+        `;
+      }).join('');
+
+      rightCol.innerHTML = shuffledRight.map(function (p) {
+        const isMatched = appState.matchedIds.includes(p.id);
+        return `
+          <button type="button"
+            class="match-item ${isMatched ? 'is-matched' : ''}"
+            ${isMatched ? 'disabled' : ''}
+            onclick="selectMatchRight('${p.id}')">
+            <span>${p.right}</span>
+          </button>
+        `;
+      }).join('');
+
+      if (chipEl) {
+        chipEl.textContent = `${appState.matchedIds.length} / ${MATCH_PAIRS.length} parejas`;
+        chipEl.className = appState.matchedIds.length === MATCH_PAIRS.length ? 'tag-chip is-positive' : 'tag-chip';
+      }
+    }
+
+    function selectMatchLeft(id) {
+      if (appState.matchedIds.includes(id)) return;
+      selectedLeftId = (selectedLeftId === id) ? null : id;
+      renderMatching();
+    }
+
+    function selectMatchRight(rightId) {
+      const fb = document.getElementById('match-feedback');
+      if (!selectedLeftId) {
+        if (fb) {
+          fb.style.display = 'block';
+          fb.className = 'feedback-panel';
+          fb.textContent = `Selecciona primero un concepto de la columna izquierda.`;
+        }
+        return;
+      }
+
+      if (selectedLeftId === rightId) {
+        if (!appState.matchedIds.includes(rightId)) {
+          appState.matchedIds.push(rightId);
+        }
+        const pair = MATCH_PAIRS.find(function (p) { return p.id === rightId; });
+        selectedLeftId = null;
+        if (fb && pair) {
+          fb.style.display = 'block';
+          fb.className = 'feedback-panel is-positive';
+          fb.textContent = appState.matchedIds.length === MATCH_PAIRS.length
+            ? `¡Excelente! Has completado todas las parejas y sumado +80 XP.`
+            : `Correcto: «${pair.left}» corresponde a «${pair.right}».`;
+        }
+        renderMatching();
+        updateHudUI();
+        persistState();
+      } else {
+        const pairLeft = MATCH_PAIRS.find(function (p) { return p.id === selectedLeftId; });
+        selectedLeftId = null;
+        if (fb && pairLeft) {
+          fb.style.display = 'block';
+          fb.className = 'feedback-panel is-error';
+          fb.textContent = `Esa definición no corresponde a «${pairLeft.left}». Revisa el glosario o el esquema comparativo e inténtalo de nuevo.`;
+        }
+        renderMatching();
+      }
+    }
+
+    function resetMatching() {
+      appState.matchedIds = [];
+      selectedLeftId = null;
+      const fb = document.getElementById('match-feedback');
+      if (fb) fb.style.display = 'none';
+      renderMatching();
+      updateHudUI();
+      persistState();
+    }
+
+    /* =========================================================
+       ACTIVIDAD 3B: CASOS PRÁCTICOS
+       ========================================================= */
+    function renderCases() {
+      const container = document.getElementById('cases-container');
+      const chipEl = document.getElementById('cases-progress-chip');
+      if (!container) return;
+
+      container.innerHTML = CASE_STUDIES.map(function (c) {
+        const chosen = appState.casesSolved[c.id];
+        const isAnswered = typeof chosen === 'number';
+        const isCorrect = chosen === c.correct;
+        return `
+          <article class="figure-card" style="background:var(--background);">
+            <div class="dossier-bar">
+              <span class="dossier-meta">${c.label}</span>
+              ${isAnswered ? `<span class="tag-chip ${isCorrect ? 'is-positive' : 'is-error'}">${isCorrect ? 'Resuelto (+30 XP)' : 'Reintentar'}</span>` : ''}
+            </div>
+            <p style="font-weight:600; margin-top:0;">${c.question}</p>
+            <div class="option-list">
+              ${c.options.map(function (opt, idx) {
+                let cls = 'option-btn';
+                if (isAnswered && chosen === idx) {
+                  cls += (idx === c.correct) ? ' is-correct' : ' is-incorrect';
+                }
+                return `<button type="button" class="${cls}" onclick="answerCase('${c.id}', ${idx})">${opt}</button>`;
+              }).join('')}
+            </div>
+            ${isAnswered ? `
+              <div class="feedback-panel ${isCorrect ? 'is-positive' : 'is-error'}">
+                ${isCorrect ? c.explanation : `No es del todo exacto. Vuelve a leer el caso y busca qué ocurrió realmente en ese año.`}
+              </div>
+            ` : ''}
+          </article>
+        `;
+      }).join('');
+
+      let solvedCount = 0;
+      CASE_STUDIES.forEach(function (c) {
+        if (appState.casesSolved[c.id] === c.correct) solvedCount += 1;
+      });
+      if (chipEl) {
+        chipEl.textContent = `${solvedCount} / ${CASE_STUDIES.length} casos`;
+        chipEl.className = solvedCount === CASE_STUDIES.length ? 'tag-chip is-positive' : 'tag-chip';
+      }
+    }
+
+    function answerCase(caseId, optIdx) {
+      appState.casesSolved[caseId] = optIdx;
+      renderCases();
+      updateHudUI();
+      persistState();
+    }
+
+    /* =========================================================
+       ACTIVIDAD 3C: REFLEXIÓN CRÍTICA
+       ========================================================= */
+    function saveReflection() {
+      const r1 = document.getElementById('refl-1');
+      const r2 = document.getElementById('refl-2');
+      const c1 = document.getElementById('chk-refl-1');
+      const c2 = document.getElementById('chk-refl-2');
+      const c3 = document.getElementById('chk-refl-3');
+      if (r1) appState.refl1 = r1.value;
+      if (r2) appState.refl2 = r2.value;
+      appState.reflChecks = [
+        Boolean(c1 && c1.checked),
+        Boolean(c2 && c2.checked),
+        Boolean(c3 && c3.checked)
+      ];
+      persistState();
+    }
+
+    function submitReflection() {
+      saveReflection();
+      const msgEl = document.getElementById('refl-status-msg');
+      const textLen = (appState.refl1 || '').trim().length + (appState.refl2 || '').trim().length;
+      const checkedCount = appState.reflChecks.filter(Boolean).length;
+
+      if (textLen < 35 || checkedCount < 2) {
+        if (msgEl) {
+          msgEl.style.color = getCssToken('--error');
+          msgEl.textContent = `Escribe una respuesta algo más desarrollada en ambas preguntas y marca al menos dos criterios de autocomprobación.`;
+        }
+        return;
+      }
+
+      appState.reflDone = true;
+      if (msgEl) {
+        msgEl.style.color = getCssToken('--positive');
+        msgEl.textContent = `Reflexión guardada y validada (+80 XP).`;
+      }
+      updateHudUI();
+      persistState();
+    }
+
+    /* =========================================================
+       SECCIÓN 4: AUTOEVALUACIÓN EXPLICATIVA
+       ========================================================= */
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      const badgeEl = document.getElementById('quiz-score-badge');
+      const sumTitle = document.getElementById('quiz-summary-title');
+      const sumText = document.getElementById('quiz-summary-text');
+      if (!container) return;
+
+      let answered = 0;
+      let correctCount = 0;
+
+      container.innerHTML = QUIZ_QUESTIONS.map(function (q) {
+        const chosen = appState.quizAnswers[q.id];
+        const hasAns = typeof chosen === 'number';
+        const isCorrect = chosen === q.correct;
+        if (hasAns) answered += 1;
+        if (isCorrect) correctCount += 1;
+
+        return `
+          <article class="figure-card">
+            <div class="dossier-bar">
+              <span class="dossier-meta">${q.topic}</span>
+              ${hasAns ? `<span class="tag-chip ${isCorrect ? 'is-positive' : 'is-error'}">${isCorrect ? 'Acierto' : 'Error — Lee la explicación'}</span>` : ''}
+            </div>
+            <h3 class="subhead" style="font-size:1.1rem;">${q.prompt}</h3>
+            <div class="option-list">
+              ${q.options.map(function (opt, idx) {
+                let cls = 'option-btn';
+                if (hasAns) {
+                  if (idx === q.correct) cls += ' is-correct';
+                  else if (chosen === idx) cls += ' is-incorrect';
+                }
+                return `<button type="button" class="${cls}" onclick="answerQuiz('${q.id}', ${idx})">${opt}</button>`;
+              }).join('')}
+            </div>
+            ${hasAns ? `
+              <div class="feedback-panel ${isCorrect ? 'is-positive' : 'is-error'}">
+                <strong>${isCorrect ? 'Bien razonado:' : 'Para revisar:'}</strong>
+                ${isCorrect ? q.feedbackOk : q.feedbackErr}
+              </div>
+            ` : ''}
+          </article>
+        `;
+      }).join('');
+
+      if (badgeEl) badgeEl.textContent = `${answered} / ${QUIZ_QUESTIONS.length} respondidas`;
+      if (sumTitle && sumText) {
+        sumTitle.textContent = `Aciertos actuales: ${correctCount} de ${QUIZ_QUESTIONS.length}`;
+        sumText.textContent = answered < QUIZ_QUESTIONS.length
+          ? `Te faltan ${QUIZ_QUESTIONS.length - answered} preguntas por responder.`
+          : (correctCount >= 5
+            ? `¡Autoevaluación superada! Has demostrado dominio de los contenidos.`
+            : `Has completado el test con ${correctCount} aciertos. Revisa las explicaciones y vuelve a intentarlo para superar los 5 aciertos.`);
+      }
+    }
+
+    function answerQuiz(qId, optIdx) {
+      appState.quizAnswers[qId] = optIdx;
+      renderQuiz();
+      updateHudUI();
+      persistState();
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Pulsa otra vez para confirmar`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = `Reiniciar autoevaluación`;
+      }
+      appState.quizAnswers = {};
+      renderQuiz();
+      updateHudUI();
+      persistState();
+    }
+
+    /* =========================================================
+       SECCIÓN 5: RETO FINAL Y DIPLOMA
+       ========================================================= */
+    function renderFinalChallenge() {
+      const container = document.getElementById('final-challenge-grid');
+      const statusChip = document.getElementById('final-status-chip');
+      if (!container) return;
+
+      let correctCount = 0;
+      container.innerHTML = FINAL_CLUES.map(function (c) {
+        const chosen = appState.finalAnswers[c.id];
+        const hasAns = typeof chosen === 'number';
+        const isOk = chosen === c.correct;
+        if (isOk) correctCount += 1;
+
+        return `
+          <article class="figure-card">
+            <div class="dossier-bar">
+              <span class="dossier-meta">${c.code}</span>
+              ${hasAns ? `<span class="tag-chip ${isOk ? 'is-positive' : 'is-error'}">${isOk ? 'Clasificado (+20 XP)' : 'Clasificación incorrecta'}</span>` : ''}
+            </div>
+            <blockquote style="margin:0 0 var(--space-md) 0; font-family:var(--font-headline); font-style:italic; font-size:1.125rem; color:var(--on-surface); border-left:3px solid var(--primary-container); padding-left:var(--space-md);">
+              ${c.quote}
+            </blockquote>
+            <div class="option-list">
+              ${c.options.map(function (opt, idx) {
+                let cls = 'option-btn';
+                if (hasAns && chosen === idx) {
+                  cls += isOk ? ' is-correct' : ' is-incorrect';
+                }
+                return `<button type="button" class="${cls}" onclick="answerFinal('${c.id}', ${idx})">${opt}</button>`;
+              }).join('')}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      if (statusChip) {
+        statusChip.textContent = `${correctCount} / ${FINAL_CLUES.length} documentos clasificados`;
+      }
+    }
+
+    function answerFinal(clueId, optIdx) {
+      appState.finalAnswers[clueId] = optIdx;
+      renderFinalChallenge();
+      updateHudUI();
+      persistState();
+    }
+
+    /* =========================================================
+       ACTUALIZACIÓN GLOBAL DEL HUD Y DIPLOMA
+       ========================================================= */
+    function updateHudUI() {
+      const xp = computeXP();
+      let quizCorrect = 0;
+      QUIZ_QUESTIONS.forEach(function (q) {
+        if (appState.quizAnswers[q.id] === q.correct) quizCorrect += 1;
+      });
+      let casesCorrect = 0;
+      CASE_STUDIES.forEach(function (c) {
+        if (appState.casesSolved[c.id] === c.correct) casesCorrect += 1;
+      });
+      let finalCorrect = 0;
+      FINAL_CLUES.forEach(function (f) {
+        if (appState.finalAnswers[f.id] === f.correct) finalCorrect += 1;
+      });
+
+      const pct = Math.round((xp / 500) * 100);
+      const xpDisplay = document.getElementById('xp-display');
+      const barFill = document.getElementById('xp-bar-fill');
+      const progressEl = document.getElementById('xp-progressbar');
+      const levelTitle = document.getElementById('hud-level-title');
+      const hdrRank = document.getElementById('hdr-rank');
+
+      let rankName = `Aprendiz de Archivo`;
+      if (xp >= 400) rankName = `Analista Histórico/a Senior`;
+      else if (xp >= 220) rankName = `Investigador/a de Archivo`;
+      else if (xp >= 100) rankName = `Cronista Junior`;
+
+      if (xpDisplay) xpDisplay.textContent = `${xp} / 500 XP`;
+      if (barFill) barFill.style.width = `${pct}%`;
+      if (progressEl) progressEl.setAttribute('aria-valuenow', String(xp));
+      if (levelTitle) levelTitle.textContent = `${rankName} (${pct} %)`;
+      if (hdrRank) hdrRank.textContent = `Rango: ${rankName}`;
+
+      // Insignias
+      const bRead = document.getElementById('badge-lectura');
+      const bPair = document.getElementById('badge-parejas');
+      const bCase = document.getElementById('badge-casos');
+      const bQuiz = document.getElementById('badge-quiz');
+      const bFinal = document.getElementById('badge-final');
+
+      if (bRead) bRead.classList.toggle('is-unlocked', Boolean(appState.archiveRead));
+      if (bPair) bPair.classList.toggle('is-unlocked', appState.matchedIds.length === MATCH_PAIRS.length);
+      if (bCase) bCase.classList.toggle('is-unlocked', casesCorrect === CASE_STUDIES.length);
+      if (bQuiz) bQuiz.classList.toggle('is-unlocked', quizCorrect >= 5);
+      if (bFinal) bFinal.classList.toggle('is-unlocked', finalCorrect === FINAL_CLUES.length);
+
+      const btnRead = document.getElementById('btn-mark-read');
+      if (btnRead) {
+        btnRead.textContent = appState.archiveRead ? `Archivo completado (+50 XP)` : `Marcar archivo leído (+50 XP)`;
+        btnRead.classList.toggle('is-active', Boolean(appState.archiveRead));
+      }
+
+      // Navegación
+      const nav2 = document.getElementById('nav-m2');
+      const nav3 = document.getElementById('nav-m3');
+      const nav4 = document.getElementById('nav-m4');
+      const nav5 = document.getElementById('nav-m5');
+      if (nav2) nav2.classList.toggle('is-done', Boolean(appState.archiveRead));
+      if (nav3) nav3.classList.toggle('is-done', appState.matchedIds.length === MATCH_PAIRS.length && casesCorrect === CASE_STUDIES.length && appState.reflDone);
+      if (nav4) nav4.classList.toggle('is-done', quizCorrect >= 5);
+      if (nav5) nav5.classList.toggle('is-done', finalCorrect === FINAL_CLUES.length);
+
+      // Practice XP
+      const practiceXpEl = document.getElementById('practice-xp-status');
+      const practiceXp = (appState.matchedIds.length === MATCH_PAIRS.length ? 80 : 0) + (casesCorrect * 30) + (appState.reflDone ? 80 : 0);
+      if (practiceXpEl) practiceXpEl.textContent = `${practiceXp} / 250 XP en práctica`;
+
+      // Diploma
+      const dipName = document.getElementById('diploma-agent-name');
+      const dipCourse = document.getElementById('diploma-course-label');
+      const dipXp = document.getElementById('diploma-xp-total');
+      const dipMsg = document.getElementById('diploma-message');
+
+      const displayAgent = (appState.alias && appState.alias.trim()) ? appState.alias.trim() : `Agente de Historia`;
+      if (dipName) dipName.textContent = `${displayAgent} · IES Alqáceres (Cáceres)`;
+      if (dipCourse) dipCourse.textContent = `${appState.course} · Rango: ${rankName}`;
+      if (dipXp) dipXp.textContent = `${xp} XP`;
+      if (dipMsg) {
+        if (xp >= 420) {
+          dipMsg.textContent = `¡Misión cumplida! Has completado el expediente de entreguerras con solvencia histórica, rigor analítico y compromiso con los valores democráticos.`;
+        } else {
+          dipMsg.textContent = `Llevas ${xp} de 500 XP acumulados. Sigue completando el archivo, las actividades prácticas, la autoevaluación y los 5 documentos finales.`;
+        }
+      }
+    }
+
+    function exportMissionReport() {
+      const xp = computeXP();
+      const agent = (appState.alias && appState.alias.trim()) ? appState.alias.trim() : `Alumnado IES Alqáceres`;
+      const lines = [
+        `EXPEDIENTE 1919-1939: REGIMENES TOTALITARIOS`,
+        `IES Alqaceres (Caceres, Extremadura) - Decreto 110/2022`,
+        `==================================================`,
+        `Agente: ${agent}`,
+        `Curso: ${appState.course}`,
+        `Puntuacion total: ${xp} / 500 XP`,
+        `Archivo leido: ${appState.archiveRead ? 'Si' : 'Pendiente'}`,
+        `Parejas de conceptos: ${appState.matchedIds.length} / ${MATCH_PAIRS.length}`,
+        `Reflexion critica 1: ${appState.refl1 || '(sin completar)'}`,
+        `Reflexion critica 2: ${appState.refl2 || '(sin completar)'}`,
+        `==================================================`
+      ].join('\n');
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: lines,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: `expediente_totalitarismos_ies_alqaceres.txt`
+        });
+      }
+    }
+
+    function resetAllProgress(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Pulsa de nuevo para borrar todo`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = `Reiniciar todo el progreso`;
+      }
+      appState = cloneDefaultState();
+      applyStateToDOM();
+      persistState();
+    }
+
+    function applyStateToDOM() {
+      const aliasEl = document.getElementById('student-alias');
+      const courseEl = document.getElementById('student-course');
+      const r1 = document.getElementById('refl-1');
+      const r2 = document.getElementById('refl-2');
+      const c1 = document.getElementById('chk-refl-1');
+      const c2 = document.getElementById('chk-refl-2');
+      const c3 = document.getElementById('chk-refl-3');
+
+      if (aliasEl) aliasEl.value = appState.alias || '';
+      if (courseEl) courseEl.value = appState.course || '4.º ESO';
+      if (r1) r1.value = appState.refl1 || '';
+      if (r2) r2.value = appState.refl2 || '';
+      if (c1) c1.checked = Boolean(appState.reflChecks && appState.reflChecks[0]);
+      if (c2) c2.checked = Boolean(appState.reflChecks && appState.reflChecks[1]);
+      if (c3) c3.checked = Boolean(appState.reflChecks && appState.reflChecks[2]);
+
+      applyDuaClasses();
+      renderMatching();
+      renderCases();
+      renderQuiz();
+      renderFinalChallenge();
+      updateHudUI();
+    }
+
+    /* =========================================================
+       INICIALIZACIÓN
+       ========================================================= */
+    async function initApp() {
+      initShuffledRight();
+      filterGlossary();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = Object.assign(cloneDefaultState(), saved);
+          }
+        } catch (err) {
+          appState = cloneDefaultState();
+        }
+      }
+
+      applyStateToDOM();
+      renderInflationChart();
+
+      if (typeof lucide !== 'undefined' && typeof lucide.createIcons === 'function') {
+        lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
